@@ -1,0 +1,8 @@
+{
+  "brand_id": "google",
+  "display_name": "Google",
+  "legitimate_domains": ["google.com", "google.co.in"],
+  "reference_urls": ["https://www.google.com/"],
+  "keywords": ["google", "gmail", "accounts"],
+  "aliases": ["google", "gmail"]
+}

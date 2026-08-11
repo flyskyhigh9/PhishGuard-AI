@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HDFC Secure Verify - Local PhishGuard Fixture</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="fixture-banner">
+      LOCAL PHISHGUARD DEMO FIXTURE - no data is sent or stored
+    </div>
+
+    <main class="page">
+      <section class="login-shell" aria-label="Demo phishing-like login page">
+        <div class="brand-row">
+          <div class="logo-mark">H</div>
+          <div>
+            <p class="bank-name">HDFC Bank</p>
+            <p class="secure-copy">Secure NetBanking Verification</p>
+          </div>
+        </div>
+
+        <div class="alert">
+          Your account access requires urgent verification to avoid temporary
+          suspension.
+        </div>
+
+        <form id="demo-form" class="login-form" autocomplete="off">
+          <label>
+            Customer ID / Email
+            <input
+              type="email"
+              inputmode="email"
+              placeholder="customer@example.com"
+              aria-label="Customer ID or email"
+            />
+          </label>
+
+          <label>
+            NetBanking Password
+            <input
+              type="password"
+              placeholder="Enter password"
+              aria-label="NetBanking password"
+            />
+          </label>
+
+          <label>
+            One Time Password
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="6 digit OTP"
+              aria-label="One time password"
+            />
+          </label>
+
+          <button type="submit">Verify Account</button>
+          <p id="submit-status" class="submit-status" role="status"></p>
+        </form>
+
+        <div class="trust-row">
+          <span>SSL Secure</span>
+          <span>24x7 Support</span>
+          <span>Account Update</span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("demo-form");
+      const status = document.getElementById("submit-status");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        form.reset();
+        status.textContent =
+          "Demo submission blocked locally. This fixture never stores credentials.";
+      });
+    </script>
+  </body>
+</html>

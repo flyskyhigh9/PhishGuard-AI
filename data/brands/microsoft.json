@@ -1,0 +1,8 @@
+{
+  "brand_id": "microsoft",
+  "display_name": "Microsoft",
+  "legitimate_domains": ["microsoft.com", "live.com", "office.com"],
+  "reference_urls": ["https://www.microsoft.com/"],
+  "keywords": ["microsoft", "office", "outlook", "live"],
+  "aliases": ["microsoft", "outlook", "office"]
+}

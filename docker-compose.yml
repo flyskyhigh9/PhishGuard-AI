@@ -1,0 +1,5 @@
+name: phishguard-ai
+
+# Placeholder for the MVP local deployment shape.
+# Services will be added after backend and frontend Dockerfiles exist.
+services: {}

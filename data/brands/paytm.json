@@ -1,0 +1,8 @@
+{
+  "brand_id": "paytm",
+  "display_name": "Paytm",
+  "legitimate_domains": ["paytm.com"],
+  "reference_urls": ["https://paytm.com/"],
+  "keywords": ["paytm", "wallet", "payment"],
+  "aliases": ["paytm"]
+}
