@@ -38,9 +38,13 @@ def _tokens(value: str) -> set[str]:
 def load_brand_profiles(settings: Settings) -> list[BrandProfile]:
     brand_dir = Path(settings.brand_data_dir)
     if not brand_dir.exists():
-        repo_relative = Path(__file__).resolve().parents[4] / "data" / "brands"
-        if repo_relative.exists():
-            brand_dir = repo_relative
+        package_relative = Path(__file__).resolve().parent / "data"
+        if package_relative.exists():
+            brand_dir = package_relative
+        else:
+            repo_relative = Path(__file__).resolve().parents[4] / "data" / "brands"
+            if repo_relative.exists():
+                brand_dir = repo_relative
     profiles: list[BrandProfile] = []
     if not brand_dir.exists():
         return profiles
