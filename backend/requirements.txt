@@ -8,13 +8,6 @@ httpx
 python-multipart
 tldextract
 idna
-dnspython
-cryptography
-playwright
-pillow
-numpy
-scikit-learn
-xgboost
 pytest
 pytest-asyncio
 ruff
