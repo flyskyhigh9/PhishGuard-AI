@@ -197,6 +197,7 @@ export default function Dashboard() {
         new Intl.DateTimeFormat("en-IN", {
           dateStyle: "medium",
           timeStyle: "medium",
+          timeZone: "Asia/Kolkata",
         }).format(new Date()),
       );
     }
