@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 
 from pydantic import Field, SecretStr
@@ -10,7 +11,11 @@ class Settings(BaseSettings):
     demo_mode: bool = True
     api_v1_prefix: str = "/api/v1"
 
-    database_url: str = "sqlite:///./phishguard.db"
+    database_url: str = (
+        "sqlite:////tmp/phishguard.db"
+        if os.environ.get("VERCEL")
+        else "sqlite:///./phishguard.db"
+    )
 
     analysis_timeout_ms: int = Field(default=8000, ge=1000)
     browser_navigation_timeout_ms: int = Field(default=5000, ge=1000)
