@@ -137,7 +137,7 @@ def analyze(
 ) -> AnalyzeResponse:
     settings = get_settings()
     try:
-        signals, score, duration_ms = analyze_url(payload.url, settings)
+        signals, score, duration_ms = analyze_url(payload.url, settings, db=db)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

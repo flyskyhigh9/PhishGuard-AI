@@ -8,6 +8,8 @@ httpx
 python-multipart
 tldextract
 idna
+beautifulsoup4
+lxml
 pytest
 pytest-asyncio
 ruff

@@ -23,35 +23,39 @@ The MVP is intended for SIH evaluation and demonstration. It is not a production
 ## Current State
 Implemented:
 - Project folder structure
-- Long-term project context
-- Progress log
-- Architecture document
-- Technical implementation plan
+- Long-term project context & progress log
+- Architecture document & technical implementation plan
 - Dependency and risk inventory
-- Backend foundation with health and model-info endpoints
-- Optional NVIDIA/OpenAI-compatible AI provider configuration and status endpoint
-- Frontend foundation dashboard connected to backend status endpoints
-- URL intelligence analyzer with SSRF guard, lexical features, brand matching, heuristic scoring, persistence, history API, and dashboard Analyze flow
-- Safe local phishing-like fixture for deterministic testing
+- Backend foundation with health, model-info, AI provider status, and live probe endpoints
+- Frontend foundation dashboard connected to backend status & analysis endpoints
+- Consolidated all-in-one launcher script (`scripts/start_all.ps1`) to run Frontend, Backend, and Demo server concurrently
+- Multi-signal URL intelligence analyzer with SSRF guard, lexical features, brand matching, and persistence
+- **Authorized Domain Suppression**: Recalibrated brand scoring to eliminate false positive alarms on genuine brand sites (e.g. PayPal, Amazon, Google)
+- **Threat Intelligence Engine**:
+  - Live **PhishTank API** lookups (no key required)
+  - Live **URLhaus API** lookups (abuse.ch)
+  - In-process **Local Blocklist** powered by Kaggle Malicious URLs dataset stored in SQLite (`local_threat_urls`)
+  - Hard feed match override (hard-elevates risk score to 95+)
+- **AI Internet Search Reputation Scoring**:
+  - Web search engine OSINT snippet extractor (DuckDuckGo HTML via `beautifulsoup4`)
+  - NVIDIA AI model (`openai/gpt-oss-20b`) reasoning over OSINT context, brand signals, and URL features
+- Safe local phishing-like fixture for deterministic hackathon testing
 
 Not implemented yet:
-- Browser sandbox integration in the analyzer
+- Browser sandbox integration (Playwright screenshot rendering & DOM element extraction)
 - Visual screenshot comparison and embedding model
-- ML model
-- Threat intelligence feeds
-- Domain metadata enrichment
-- Frontend history page
+- Trained ML model artifact
+- Domain WHOIS metadata enrichment
 
 ## Planned Tech Stack
 - Frontend: Next.js, TypeScript, Tailwind CSS
-- Backend: Python, FastAPI
-- Database: SQLite for MVP
-- ORM: SQLAlchemy
+- Backend: Python, FastAPI, SQLAlchemy, SQLite
+- Threat Intel: PhishTank, URLhaus, Kaggle Malicious URLs dataset
+- AI Provider / OSINT: NVIDIA OpenAI-compatible API (`openai/gpt-oss-20b`), DuckDuckGo HTML scraping (`beautifulsoup4`, `lxml`)
 - Browser automation: Playwright
 - Visual embeddings: pretrained torchvision model, if feasible
 - Structured ML: XGBoost only with validated labeled data
-- Tests: pytest for backend, frontend test tooling later
-- Optional AI provider: NVIDIA OpenAI-compatible endpoint for assisted explanation drafting only
+- Tests: pytest for backend
 
 ## Repository Structure
 ```text
@@ -86,6 +90,15 @@ Optional NVIDIA/OpenAI-compatible provider:
 This provider is for optional explanation drafting only. It is not used for phishing risk scoring.
 
 ## Running Locally
+
+### Start All Services (Recommended)
+Launch Backend (:8000), Frontend (:3000), and Demo Sites (:8081) simultaneously in separate windows:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_all.ps1
+```
+
+### Individual Launch Commands
 Install backend dependencies:
 
 ```powershell

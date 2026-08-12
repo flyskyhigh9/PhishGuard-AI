@@ -1,0 +1,8 @@
+{
+  "brand_id": "paypal",
+  "display_name": "PayPal",
+  "legitimate_domains": ["paypal.com", "paypal.me"],
+  "reference_urls": ["https://www.paypal.com/"],
+  "keywords": ["paypal", "pay-pal"],
+  "aliases": ["paypal", "paypal inc"]
+}

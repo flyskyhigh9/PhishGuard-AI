@@ -37,17 +37,35 @@ class Settings(BaseSettings):
     phishtank_api_key: str = ""
     openphish_feed_url: str = ""
     whois_provider_api_key: str = ""
+    urlhaus_auth_key: str = ""
+    google_safe_browsing_api_key: str = ""
+    # Timeout for each external threat feed HTTP call.
+    threat_feed_timeout_s: float = Field(default=5.0, ge=0.5, le=30.0)
+    # Kaggle malicious URLs dataset used as a local blocklist.
+    enable_local_blocklist: bool = True
+    kaggle_blocklist_url: str = (
+        "https://raw.githubusercontent.com/"
+        "faizann24/Using-Machine-Learning-To-Detect-Malicious-URLs/master/"
+        "data/data.csv"
+    )
+    # AI web search: DuckDuckGo OSINT scrape + NVIDIA reasoning per URL.
+    enable_ai_web_search: bool = False
+    heuristic_weight_ai_web: float = Field(default=0.10, ge=0.0, le=1.0)
+    ai_web_search_timeout_s: float = Field(default=8.0, ge=1.0, le=60.0)
 
     model_version: str = "not_available"
     model_artifact_path: str = ""
 
-    suspicious_threshold: float = Field(default=50.0, ge=0.0, le=100.0)
-    high_risk_threshold: float = Field(default=85.0, ge=0.0, le=100.0)
-    heuristic_weight_lexical: float = Field(default=0.35, ge=0.0, le=1.0)
-    heuristic_weight_brand_mismatch: float = Field(default=0.25, ge=0.0, le=1.0)
-    heuristic_weight_credential: float = Field(default=0.15, ge=0.0, le=1.0)
+    suspicious_threshold: float = Field(default=35.0, ge=0.0, le=100.0)
+    high_risk_threshold: float = Field(default=75.0, ge=0.0, le=100.0)
+    # Weights must sum to 1.0 (or close enough for scaling purposes).
+    # Lexical + credential are the two most reliable URL-only heuristics.
+    # Brand mismatch is a binary 0/100 signal, so a lower weight still creates a large impact.
+    heuristic_weight_lexical: float = Field(default=0.50, ge=0.0, le=1.0)
+    heuristic_weight_brand_mismatch: float = Field(default=0.20, ge=0.0, le=1.0)
+    heuristic_weight_credential: float = Field(default=0.30, ge=0.0, le=1.0)
     heuristic_weight_threat_intel: float = Field(default=0.05, ge=0.0, le=1.0)
-    heuristic_weight_demo_fixture: float = Field(default=0.20, ge=0.0, le=1.0)
+    heuristic_weight_demo_fixture: float = Field(default=0.10, ge=0.0, le=1.0)
 
     enable_ai_explanations: bool = False
     nvidia_base_url: str = "https://integrate.api.nvidia.com/v1"

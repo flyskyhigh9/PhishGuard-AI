@@ -1,0 +1,8 @@
+{
+  "brand_id": "amazon",
+  "display_name": "Amazon",
+  "legitimate_domains": ["amazon.com", "amazon.in", "amazon.co.uk", "aws.amazon.com"],
+  "reference_urls": ["https://www.amazon.com/"],
+  "keywords": ["amazon", "prime", "aws"],
+  "aliases": ["amazon", "amazon prime"]
+}

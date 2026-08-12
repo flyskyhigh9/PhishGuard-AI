@@ -20,6 +20,7 @@ Base = declarative_base()
 
 def init_db() -> None:
     from app.models import analysis  # noqa: F401
+    from app.models import local_threat  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
 

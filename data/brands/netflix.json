@@ -1,0 +1,8 @@
+{
+  "brand_id": "netflix",
+  "display_name": "Netflix",
+  "legitimate_domains": ["netflix.com"],
+  "reference_urls": ["https://www.netflix.com/"],
+  "keywords": ["netflix"],
+  "aliases": ["netflix"]
+}

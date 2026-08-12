@@ -10,6 +10,20 @@ from app.core.database import init_db
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    # Trigger Kaggle malicious-URL blocklist download in a background thread.
+    # This runs once after startup and populates the local_threat_urls SQLite table.
+    # If the download fails the server continues normally.
+    import threading  # noqa: PLC0415
+    def _load_blocklist() -> None:
+        from app.core.config import get_settings  # noqa: PLC0415
+        from app.core.database import SessionLocal  # noqa: PLC0415
+        from app.services.threat_intel.blocklist_loader import load_kaggle_blocklist  # noqa: PLC0415
+        s = get_settings()
+        if not s.enable_local_blocklist:
+            return
+        with SessionLocal() as db:
+            load_kaggle_blocklist(db, s)
+    threading.Thread(target=_load_blocklist, daemon=True, name="blocklist-loader").start()
     yield
 
 

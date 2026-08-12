@@ -150,16 +150,20 @@ def extract_lexical_features(normalized: NormalizedURL) -> dict:
     normalized_host = unicodedata.normalize("NFKD", normalized.hostname)
     homoglyph_flag = normalized.unicode_hostname or normalized_host != normalized.hostname
 
-    keyword_score = min(100.0, len(suspicious_terms) * 18.0)
+    # Each suspicious keyword hit adds 12 points (was 18) to reduce FP on legit sites.
+    # A real phishing URL typically stacks 3+ terms (e.g. secure-verify-account-login).
+    keyword_score = min(100.0, len(suspicious_terms) * 12.0)
     subdomain_score = len(subdomain.split(".")) * 7.0 if subdomain else 0.0
     complexity_score = min(
         100.0,
-        shannon_entropy(normalized.hostname) * 11.0
+        # Entropy multiplier reduced 11→8: common short domains like paypal.com score ~23
+        # instead of ~32, reducing false contribution on benign short-word domains.
+        shannon_entropy(normalized.hostname) * 8.0
         + subdomain_score
-        + _special_character_count(normalized.normalized_url) * 1.4
-        + url_digits * 1.1
-        + hyphens * 5.0
-        + max(0, path_depth - 2) * 7.0,
+        + _special_character_count(normalized.normalized_url) * 0.8
+        + url_digits * 0.6
+        + hyphens * 3.0
+        + max(0, path_depth - 3) * 5.0,
     )
     flag_score = sum(
         [
@@ -167,12 +171,12 @@ def extract_lexical_features(normalized: NormalizedURL) -> dict:
             24.0 if punycode_flag else 0.0,
             18.0 if homoglyph_flag else 0.0,
             12.0 if has_url_encoding else 0.0,
-            10.0 if path_depth > 4 else 0.0,
+            10.0 if path_depth > 5 else 0.0,
         ]
     )
     lexical_score = min(
         100.0,
-        keyword_score * 0.45 + complexity_score * 0.35 + flag_score,
+        keyword_score * 0.40 + complexity_score * 0.30 + flag_score,
     )
 
     return {

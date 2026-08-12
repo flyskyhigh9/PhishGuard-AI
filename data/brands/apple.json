@@ -1,0 +1,8 @@
+{
+  "brand_id": "apple",
+  "display_name": "Apple",
+  "legitimate_domains": ["apple.com", "icloud.com"],
+  "reference_urls": ["https://www.apple.com/"],
+  "keywords": ["apple", "icloud", "appleid", "itunes"],
+  "aliases": ["apple", "icloud"]
+}

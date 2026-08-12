@@ -82,6 +82,21 @@ def match_brand(
     input_tokens = set(url_tokens)
     best: BrandMatch | None = None
 
+    # Step 1: Check for exact match against legitimate domains FIRST
+    for brand in profiles:
+        if is_authorized_domain(hostname, brand.legitimate_domains):
+            return BrandMatch(
+                brand=brand,
+                score=100.0,
+                closest_domain=registered_domain,
+                levenshtein_distance=0,
+                normalized_edit_similarity=1.0,
+                token_similarity=1.0,
+                authorized_domain=True,
+                domain_mismatch=False,
+            )
+
+    # Step 2: Search for potential brand impersonation mismatch
     for brand in profiles:
         closest_domain = None
         closest_distance = None
@@ -95,11 +110,27 @@ def match_brand(
                 closest_distance = distance
 
         brand_tokens = _tokens(" ".join([brand.display_name, *brand.keywords, *brand.aliases]))
-        token_similarity = (
-            len(input_tokens.intersection(brand_tokens)) / max(len(brand_tokens), 1)
+        matched_tokens = input_tokens.intersection(brand_tokens)
+        token_similarity = len(matched_tokens) / max(len(brand_tokens), 1)
+
+        # Only use domain similarity if distance is small (<= 2) or similarity is high (>= 0.82)
+        # OR if there is a direct keyword token match
+        effective_domain_sim = (
+            best_domain_similarity
+            if (
+                best_domain_similarity >= 0.82
+                or (closest_distance is not None and closest_distance <= 2)
+            )
+            else 0.0
         )
-        score = max(best_domain_similarity * 100.0, min(100.0, token_similarity * 140.0))
+
+        score = max(effective_domain_sim * 100.0, min(100.0, token_similarity * 140.0))
         authorized = is_authorized_domain(hostname, brand.legitimate_domains)
+
+        # Domain mismatch requires effective score >= 30.0 or active brand token match
+        has_token_match = len(matched_tokens) > 0
+        domain_mismatch = bool((score >= 30.0 or has_token_match) and not authorized)
+
         match = BrandMatch(
             brand=brand,
             score=round(score, 2),
@@ -108,12 +139,12 @@ def match_brand(
             normalized_edit_similarity=round(best_domain_similarity, 4),
             token_similarity=round(token_similarity, 4),
             authorized_domain=authorized,
-            domain_mismatch=bool(score >= 35.0 and not authorized),
+            domain_mismatch=domain_mismatch,
         )
         if best is None or match.score > best.score:
             best = match
 
-    if best and best.score >= 35.0:
+    if best and best.score >= 30.0:
         return best
 
     return BrandMatch(
@@ -126,3 +157,4 @@ def match_brand(
         authorized_domain=False,
         domain_mismatch=False,
     )
+

@@ -1,0 +1,20 @@
+# SAFE WEBSITES (BENIGN)
+https://www.paypal.com/signin
+https://www.amazon.com/gp/cart/view.html
+https://google.com/search?q=account+login
+https://login.microsoftonline.com/oauth2/v2.0/authorize
+https://www.sbi.co.in/web/personal-banking/accounts/account-services
+
+# SUSPICIOUS WEBSITES (SUSPICIOUS)
+https://paypa1-secure-verify.login-account-update.com/signin
+https://secure-paypal-verify.com/account/login?redirect=wallet
+https://paypal-secure.xyz/update
+https://apple-id-verify-login.suspicious-domain.ru/signin
+https://microsoft-account-verify.phishing.tk/signin
+
+# HIGH RISK MALICIOUS WEBSITES (HIGH_RISK)
+https://hdfc-secure-bank-verify-account.xyz/login?session=abc123
+http://researchsquare.cfd/kr/dmlkorea.html
+https://9c2cc0.arcadejafet.cl/H6eBtCQqYCrb9wak52DUBwEGmSjsd3qibdmsmrPNtpev6vPz0LYOuYByK1tv34ES/?rotated=1
+https://firststepfloors.com/
+https://headshotsandcorporate.com/

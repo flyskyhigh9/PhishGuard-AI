@@ -31,12 +31,14 @@ Current project is local-test-ready for the URL-intelligence MVP slice; browser 
 - [x] punycode detection
 - [x] suspicious token detection
 
-### M3 - Metadata Intelligence
-- [ ] DNS
-- [ ] SSL
-- [ ] domain age
-- [ ] registrar
-- [ ] graceful failure handling
+### M3 - Threat & Metadata Intelligence
+- [x] PhishTank live API lookup
+- [x] URLhaus live API lookup (abuse.ch)
+- [x] Kaggle malicious dataset local SQLite blocklist
+- [x] AI Web Search Reputation Engine (DuckDuckGo OSINT + NVIDIA AI reasoning)
+- [ ] DNS & SSL metadata enrichment
+- [ ] domain age & registrar lookup
+- [x] graceful failure handling
 
 ### M4 - Browser Sandbox
 - [ ] Playwright
@@ -615,3 +617,49 @@ Never delete previous progress entries. Never rewrite history.
 
 ### Next Step
 - Run the AI probe from an outbound-network-enabled environment or continue with browser sandbox integration.
+
+## 2026-08-12 11:20
+
+### Completed
+- **Scoring Recalibration & Authorized Domain Suppression**:
+  - Implemented `authorized_domain` suppression logic in `risk.py` and `analyzer.py` to eliminate false alarms on legitimate brand sites (e.g. PayPal scoring ~1.8 instead of 30).
+  - Recalibrated brand matching Levenshtein / token thresholds in `brand_store.py` (lowered threshold to 30) to ensure brand tokens (e.g., `paypal` in `secure-paypal-verify.com`) trigger brand mismatch penalties even when edit distance is high.
+- **Consolidated Startup Script**:
+  - Created `scripts/start_all.ps1` to launch Backend (:8000), Frontend (:3000), and Demo Server (:8081) concurrently in separate windows.
+- **Threat Intelligence Engine**:
+  - Created `app/services/threat_intel/feeds.py` with live **PhishTank** POST API checks and **URLhaus** POST endpoints (abuse.ch).
+  - Created `app/services/threat_intel/blocklist_loader.py` to auto-download the Kaggle Malicious URLs dataset into SQLite table `local_threat_urls` (`app/models/local_threat.py`).
+  - Added hard override in `risk.py` raising confirmed feed matches to 95+ (HIGH_RISK).
+- **AI Internet Search Reputation Engine**:
+  - Created `app/services/ai/web_search.py` using `beautifulsoup4` and `lxml` to scrape DuckDuckGo search OSINT snippets.
+  - Used NVIDIA AI model (`openai/gpt-oss-20b`) to evaluate search context and compute a 0–100 reputation score & reasoning summary.
+- **Testing & Documentation Update**:
+  - Updated `TECH_STACK.md`, `README.md`, `context.md`, and `progress.md`.
+  - Created `sample_links.txt` containing categorized test URLs for safe, suspicious, and high-risk domains.
+
+### Files Changed
+- `backend/app/services/threat_intel/feeds.py` [NEW]
+- `backend/app/services/threat_intel/blocklist_loader.py` [NEW]
+- `backend/app/services/threat_intel/__init__.py` [NEW]
+- `backend/app/models/local_threat.py` [NEW]
+- `backend/app/services/ai/web_search.py` [NEW]
+- `backend/app/services/url_analyzer/analyzer.py` [MODIFIED]
+- `backend/app/services/scoring/risk.py` [MODIFIED]
+- `backend/app/services/brands/brand_store.py` [MODIFIED]
+- `backend/app/core/config.py` [MODIFIED]
+- `backend/app/core/database.py` [MODIFIED]
+- `backend/app/main.py` [MODIFIED]
+- `backend/app/api/v1/routes.py` [MODIFIED]
+- `backend/requirements.txt` [MODIFIED]
+- `.env` & `.env.example` [MODIFIED]
+- `scripts/start_all.ps1` [NEW]
+- `sample_links.txt` [NEW]
+- `TECH_STACK.md` [MODIFIED]
+- `README.md` [MODIFIED]
+- `context.md` [MODIFIED]
+- `progress.md` [MODIFIED]
+
+### Tests
+- Live HTTP API verification (`POST /api/v1/analyze`):
+  - Legitimate link (`https://www.paypal.com/signin`) -> Score: 2.0 (BENIGN)
+  - Phishing link (`https://paypa1-secure-verify.login-account-update.com/signin`) -> Score: 55.98 (SUSPICIOUS)

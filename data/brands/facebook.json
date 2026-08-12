@@ -1,0 +1,8 @@
+{
+  "brand_id": "facebook",
+  "display_name": "Facebook",
+  "legitimate_domains": ["facebook.com", "fb.com", "meta.com", "instagram.com"],
+  "reference_urls": ["https://www.facebook.com/"],
+  "keywords": ["facebook", "meta", "instagram"],
+  "aliases": ["facebook", "fb"]
+}

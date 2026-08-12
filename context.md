@@ -28,12 +28,15 @@ Traditional phishing defenses often depend on reactive blacklists. PhishGuard AI
 The SIH hypothesis is that visual brand similarity plus credential-taking intention plus domain mismatch is stronger and more explainable than a blacklist-only detector.
 
 ## 4. Current Architecture
-Current status: backend foundation, frontend dashboard, local demo fixture, and a URL-intelligence heuristic analyzer are runnable. Browser rendering, visual similarity, metadata enrichment, threat feeds, and trained ML are not implemented yet.
+Current status: backend foundation, frontend dashboard, local demo fixture, URL-intelligence heuristic analyzer, brand Authorized-Domain suppression, live Threat Intelligence feeds (PhishTank, URLhaus, Kaggle local blocklist), and AI Web Search Reputation Engine (DuckDuckGo OSINT + NVIDIA AI reasoning) are runnable and integrated. Browser rendering, visual similarity, metadata enrichment, and trained ML are not implemented yet.
 
 Layer 1 - Address & Metadata Intelligence:
 - Normalize and validate URLs.
 - Extract lexical URL/domain features.
 - Detect suspicious keywords, punycode, IDN/homoglyph indicators, IP hosts, excessive path depth, entropy, and domain similarity to known brands.
+- **Authorized Domain Suppression**: Suppresses false positives for genuine brand pages on official brand domains (e.g., paypal.com, amazon.com).
+- **Threat Intelligence Feeds**: Live PhishTank lookups, URLhaus checks (abuse.ch), and in-process SQLite lookup against the Kaggle Malicious URLs dataset (`local_threat_urls`). Confirmed hits hard-elevate risk score to 95+.
+- **AI Web Search Reputation Engine**: Scrapes search engine OSINT snippets (DuckDuckGo HTML via `beautifulsoup4`) and uses NVIDIA AI model (`openai/gpt-oss-20b`) reasoning to assess domain reputation and assign a 0–100 score.
 - Enrich with DNS, SSL/TLS, WHOIS/domain age, ASN, and redirect data when available.
 - Continue operating when enrichment fails.
 
